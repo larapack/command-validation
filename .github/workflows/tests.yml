@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        stack:
+          - { laravel: '6.*', testbench: '4.*', php: '7.4' }
+          - { laravel: '7.*', testbench: '5.*', php: '7.4' }
+          - { laravel: '8.*', testbench: '6.*', php: '8.0' }
+          - { laravel: '9.*', testbench: '7.*', php: '8.1' }
+          - { laravel: '10.*', testbench: '8.*', php: '8.2' }
+          - { laravel: '11.*', testbench: '9.*', php: '8.3' }
+          - { laravel: '12.*', testbench: '10.*', php: '8.4' }
+          - { laravel: '13.*', testbench: '11.*', php: '8.5' }
+
+    name: Laravel ${{ matrix.stack.laravel }} - PHP ${{ matrix.stack.php }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.stack.php }}
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          # Laravel 10 and older are end-of-life and have published security advisories,
+          # which Composer refuses to install by default. Allow them for the tests only.
+          composer config policy.advisories.block false
+          composer require "laravel/framework:${{ matrix.stack.laravel }}" "orchestra/testbench:${{ matrix.stack.testbench }}" --no-interaction --no-update
+          composer update --prefer-stable --no-interaction --no-progress
+
+      - name: Run tests
+        run: vendor/bin/phpunit
