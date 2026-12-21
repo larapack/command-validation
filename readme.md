@@ -1,3 +1,10 @@
+> [!NOTE]
+> **This project is archived.** 👋
+>
+> Laravel now does this out of the box: [Laravel Prompts](https://laravel.com/docs/prompts#validation) lets you pass a `validate` rule straight to `text()` and friends. The code stays here, read-only, for anyone who wants to look back or fork it.
+>
+> A big thank you to everyone who used it, reported issues and contributed over the years. 💛
+
 # Laravel Command Validation
 Enable a method for Artisan Commands to validate the output of methods like `ask`.
 
