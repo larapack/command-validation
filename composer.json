@@ -1,12 +1,53 @@
 {
     "name": "larapack/command-validation",
-    "description": "Enable a method for Artisan Commands to validate the output of methods like `ask`.",
-    "keywords": ["package", "laravel", "larapack", "artisan", "command", "validate", "validation"],
+    "description": "Validate answers in Artisan commands and ask again until they are valid.",
+    "keywords": [
+        "laravel",
+        "artisan",
+        "command",
+        "console",
+        "validate",
+        "validation",
+        "ask",
+        "larapack"
+    ],
     "license": "MIT",
-    "type": "package",
+    "type": "library",
+    "homepage": "https://github.com/larapack/command-validation",
+    "support": {
+        "issues": "https://github.com/larapack/command-validation/issues",
+        "source": "https://github.com/larapack/command-validation"
+    },
+    "authors": [
+        {
+            "name": "Mark Topper",
+            "email": "hi@webman.io"
+        }
+    ],
+    "require": {
+        "php": "^7.2 || ^8.0",
+        "illuminate/console": "^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^8.5.21 || ^9.5.10 || ^10.5 || ^11.5 || ^12.0"
+    },
     "autoload": {
         "psr-4": {
-            "": "src/"
+            "Larapack\\CommandValidation\\": "src/"
         }
-    }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Larapack\\CommandValidation\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
